@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cumbcwjh73cav"]
+
+[ext_resource type="PackedScene" uid="uid://dt0cw5vc8grhu" path="res://Essentials/Characters/Player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cgwr75fgf232k" path="res://Essentials/Objects/PickUps/box.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c3eiulxqvfcki" path="res://Essentials/Objects/Pushed/button.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Essentials/Objects/Invisibles/void.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ytykc2jcw6rt" path="res://Essentials/Objects/Pushed/door.tscn" id="5_lquwl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.13319641, 0.13319641, 0.13319638, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(26.703186, 0.26757813, 25.90918)
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+background_mode = 1
+background_color = Color(0.045624726, 0.026957648, 0.082649864, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.23340935, 0.20278603, 0.5185393, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ph7le"]
+size = Vector3(518.2285, 17.017822, 480.77832)
+
+[node name="Main" type="Node3D" unique_id=1100462768]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1077408850]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1930728619]
+transform = Transform3D(26.660662, 0, 0, 0, 0.2729076, 0, 0, 0, 25.875353, 0, 0, 0)
+mesh = SubResource("BoxMesh_7dm0k")
+surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=408258564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0009460449, 0, -0.0045166016)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=175993640]
+environment = SubResource("Environment_7dm0k")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=908433744]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3.539112, 11.579484)
+light_energy = 1.105
+shadow_enabled = true
+
+[node name="FakeBox" type="StaticBody3D" parent="." unique_id=1308233009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3384778, -1.7885044)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FakeBox" unique_id=1084200903]
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FakeBox" unique_id=1738417266]
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="Box3" parent="." unique_id=2108897761 groups=["target_box"] instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.17715344, 0, 0.98418325, 0, 1, 0, -0.98418325, 0, 0.17715344, -1.9164984, 4.652749, -4.8819413)
+mass = 12.0
+
+[node name="Box2" parent="." unique_id=901553744 groups=["target_box"] instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.76718754, 0, 0.64142287, 0, 1, 0, -0.64142287, 0, 0.76718754, -1.9913248, 2.8981705, -4.747995)
+mass = 12.0
+
+[node name="Box" parent="." unique_id=1057063318 groups=["target_box"] instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0432057, 0.63378906, -4.697533)
+mass = 12.0
+
+[node name="LabelPickUp" type="Label" parent="." unique_id=1172108555]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.5
+offset_top = -87.0
+offset_right = 80.5
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "PRESS [F] TO PICK UP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." unique_id=723389843 node_paths=PackedStringArray("label_pickup") instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1379888, -0.650033)
+label_pickup = NodePath("../LabelPickUp")
+
+[node name="Button" parent="." unique_id=1112013249 node_paths=PackedStringArray("connected") instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3116655, 0.24656306, -5.5037293)
+connected = NodePath("../Door")
+
+[node name="VoidLimit" type="Area3D" parent="." unique_id=2138322581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
+script = ExtResource("4_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoidLimit" unique_id=1371582348]
+shape = SubResource("BoxShape3D_ph7le")
+
+[node name="Door" parent="." unique_id=1826644277 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.677767, 1.2824582, -12.617705)
+
+[connection signal="body_entered" from="Button" to="Button" method="_on_body_entered"]
+[connection signal="body_exited" from="Button" to="Button" method="_on_body_exited"]
+[connection signal="body_entered" from="VoidLimit" to="VoidLimit" method="_on_body_entered"]

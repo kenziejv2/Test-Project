@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c3eiulxqvfcki"]
+
+[ext_resource type="Script" uid="uid://bkiq4dh3i4oxm" path="res://Essentials/Objects/Pushed/button.gd" id="1_a2206"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8tabn"]
+size = Vector3(1, 0.079833984, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fv5jc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rre2q"]
+albedo_color = Color(0.8245061, 0.15466762, 0.3153248, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0m503"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obvok"]
+albedo_color = Color(0.23540872, 0.22932723, 0.23597366, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2206"]
+size = Vector3(1.4169922, 0.08099365, 1.4121094)
+
+[node name="Button" type="Area3D" unique_id=1112013249]
+script = ExtResource("1_a2206")
+
+[node name="ButtonCollider" type="CollisionShape3D" parent="." unique_id=1831151943]
+shape = SubResource("BoxShape3D_8tabn")
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=1295664683]
+transform = Transform3D(1, 0, 0, 0, 0.07777148, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_fv5jc")
+surface_material_override/0 = SubResource("StandardMaterial3D_rre2q")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="." unique_id=1682825876]
+transform = Transform3D(1.4124646, 0, 0, 0, 0.07777148, 0, 0, 0, 1.4124646, 0, -0.07388826, 0)
+mesh = SubResource("BoxMesh_0m503")
+surface_material_override/0 = SubResource("StandardMaterial3D_obvok")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=287362992]
+
+[node name="ButtonCollider2" type="CollisionShape3D" parent="StaticBody3D" unique_id=2092554383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07376099, 0)
+shape = SubResource("BoxShape3D_a2206")

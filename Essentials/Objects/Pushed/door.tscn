@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ytykc2jcw6rt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ph7le"]
+size = Vector3(3.5705566, 2.4060059, 0.21679688)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bhpq"]
+albedo_color = Color(0.27516514, 0.2887816, 0.49246794, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ph7le"]
+size = Vector3(3.5839844, 2.439209, 0.21875)
+
+[node name="Door" type="StaticBody3D" unique_id=1826644277]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=187175916]
+mesh = SubResource("BoxMesh_ph7le")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bhpq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1261040985]
+shape = SubResource("BoxShape3D_ph7le")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=624654795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85609555, 0.23256731)
+text = "door test"
