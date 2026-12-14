@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3w0wpnpfohl3"]
+
+[ext_resource type="Script" uid="uid://iw56s0jda774" path="res://Scripts/laser-barrier.gd" id="1_wj26e"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_27cb7"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lyjr2"]
+
+[node name="LaserBarrier" type="Node3D" unique_id=1557474359]
+script = ExtResource("1_wj26e")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1327140247]
+target_position = Vector3(0, 0, -10)
+
+[node name="BeamMesh" type="MeshInstance3D" parent="." unique_id=593477098]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_27cb7")
+surface_material_override/0 = SubResource("StandardMaterial3D_lyjr2")

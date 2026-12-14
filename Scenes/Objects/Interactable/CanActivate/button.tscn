@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3eiulxqvfcki"]
 
-[ext_resource type="Script" uid="uid://bkiq4dh3i4oxm" path="res://Essentials/Objects/Pushed/button.gd" id="1_a2206"]
+[ext_resource type="Script" uid="uid://bkiq4dh3i4oxm" path="res://Scripts/button.gd" id="1_65ga5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8tabn"]
 size = Vector3(1, 0.079833984, 1)
@@ -19,7 +19,7 @@ albedo_color = Color(0.23540872, 0.22932723, 0.23597366, 1)
 size = Vector3(1.4169922, 0.08099365, 1.4121094)
 
 [node name="Button" type="Area3D" unique_id=1112013249]
-script = ExtResource("1_a2206")
+script = ExtResource("1_65ga5")
 
 [node name="ButtonCollider" type="CollisionShape3D" parent="." unique_id=1831151943]
 shape = SubResource("BoxShape3D_8tabn")
