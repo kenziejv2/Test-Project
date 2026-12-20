@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgwr75fgf232k"]
 
-[ext_resource type="Script" uid="uid://cpiswlvau2jcs" path="res://box.gd" id="1_d0w1d"]
+[ext_resource type="Script" uid="uid://cpiswlvau2jcs" path="res://Scripts/box.gd" id="1_d0w1d"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_66f40"]
 
