@@ -4,6 +4,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bjk7d"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vhkmp"]
+
 [node name="Player" type="CharacterBody3D" unique_id=723389843]
 script = ExtResource("1_aa0eb")
 
@@ -19,3 +21,6 @@ target_position = Vector3(0, 0, -3)
 
 [node name="Marker3D" type="Marker3D" parent="Camera3D" unique_id=754174480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1619924593]
+mesh = SubResource("CapsuleMesh_vhkmp")

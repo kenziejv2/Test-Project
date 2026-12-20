@@ -1,3 +1,212 @@
 [gd_scene format=3 uid="uid://bqof1jfw7itb4"]
 
+[ext_resource type="PackedScene" uid="uid://dt0cw5vc8grhu" path="res://Scenes/Characters/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cgwr75fgf232k" path="res://Scenes/Objects/Interactable/box.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://c3eiulxqvfcki" path="res://Scenes/Objects/Interactable/CanActivate/button.tscn" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ytykc2jcw6rt" path="res://Scenes/Objects/Interactable/door.tscn" id="4_kry3j"]
+[ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Scripts/void.gd" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://drwuqoxfo62yy" path="res://Scenes/Objects/Misc/light.tscn" id="6_21xkr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+size = Vector3(16, 0.5, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0o34n"]
+albedo_color = Color(0.5996037, 0.5996037, 0.5996037, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gbba"]
+size = Vector3(16, 0.5, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2frk"]
+size = Vector3(4.2697754, 0.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8qqtd"]
+size = Vector3(4.272461, 0.5, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nft1v"]
+size = Vector3(16, 0.5, 6.482422)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afc7u"]
+size = Vector3(16, 0.5, 6.53125)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21xkr"]
+size = Vector3(16, 0.5, 4.0750732)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6bp64"]
+size = Vector3(16, 0.5, 4.0981445)
+
+[sub_resource type="BoxMesh" id="BoxMesh_344ge"]
+size = Vector3(6.380371, 0.5, 2.379837)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynf5e"]
+size = Vector3(6.380127, 0.5, 2.4277954)
+
+[sub_resource type="Environment" id="Environment_bo1nx"]
+background_mode = 1
+background_color = Color(0.018669548, 0.051967137, 0.12375855, 1)
+ambient_light_color = Color(0.09886593, 0.11479939, 0.18898836, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21xkr"]
+size = Vector3(518.2285, 17.017822, 480.77832)
+
 [node name="Main" type="Node3D" unique_id=1428895057]
+
+[node name="Player" parent="." unique_id=723389843 node_paths=PackedStringArray("label_pickup") instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66952544, 1.495086, 4.5541544)
+throw_str = 15.0
+label_pickup = NodePath("../HUD/LabelPickUp")
+
+[node name="Level-1" type="Node3D" parent="." unique_id=1721474409]
+
+[node name="Door" parent="Level-1" unique_id=1826644277 instance=ExtResource("4_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13301969, 1.4530029, -7.637602)
+
+[node name="Button" parent="Level-1" unique_id=1112013249 node_paths=PackedStringArray("connected") instance=ExtResource("3_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.269457, 0.362774, -3.8692145)
+connected = NodePath("../Door")
+
+[node name="Floor" type="StaticBody3D" parent="Level-1" unique_id=1427865030]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Floor" unique_id=717782122]
+mesh = SubResource("BoxMesh_bo1nx")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Floor" unique_id=1764505660]
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="Path" type="StaticBody3D" parent="Level-1" unique_id=515189984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.06731)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Path" unique_id=742157467]
+mesh = SubResource("BoxMesh_j2frk")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Path" unique_id=731638966]
+shape = SubResource("BoxShape3D_8qqtd")
+
+[node name="Ceiling" type="StaticBody3D" parent="Level-1" unique_id=2132790696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9943027, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Ceiling" unique_id=240980992]
+mesh = SubResource("BoxMesh_bo1nx")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Ceiling" unique_id=440882148]
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="Wall" type="StaticBody3D" parent="Level-1" unique_id=630366048]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.3429794, 7.7409706)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall" unique_id=1810640252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9073486e-06, -0.15625)
+mesh = SubResource("BoxMesh_nft1v")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall" unique_id=884551573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14355469)
+shape = SubResource("BoxShape3D_afc7u")
+
+[node name="Wall2" type="StaticBody3D" parent="Level-1" unique_id=1644838885]
+transform = Transform3D(0, 1.0000001, -4.371139e-08, 0, -4.371139e-08, -1, -1.0000001, 0, -8.881784e-16, 7.743395, 3.3429794, 0.040406227)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall2" unique_id=1644619442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9073486e-06, -0.15625)
+mesh = SubResource("BoxMesh_nft1v")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall2" unique_id=1276481467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14355469)
+shape = SubResource("BoxShape3D_afc7u")
+
+[node name="Wall3" type="StaticBody3D" parent="Level-1" unique_id=1817309519]
+transform = Transform3D(0, 1.0000001, -4.371139e-08, 0, -4.371139e-08, -1, -1.0000001, 0, -8.881784e-16, -7.7389793, 3.3429794, 0.040406227)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall3" unique_id=1993990210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9073486e-06, -0.15625)
+mesh = SubResource("BoxMesh_nft1v")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall3" unique_id=1716655864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14355469)
+shape = SubResource("BoxShape3D_afc7u")
+
+[node name="Wall4_1" type="StaticBody3D" parent="Level-1" unique_id=366163547]
+transform = Transform3D(1, 0, -3.5527137e-15, -3.5527137e-15, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.3429794, -7.7277107)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall4_1" unique_id=679869544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9073486e-06, -1.3599241)
+mesh = SubResource("BoxMesh_21xkr")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall4_1" unique_id=760772489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3601072)
+shape = SubResource("BoxShape3D_6bp64")
+
+[node name="Wall4_2" type="StaticBody3D" parent="Level-1" unique_id=1472010123]
+transform = Transform3D(1, 0, -3.5527137e-15, -3.5527137e-15, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.3429794, -7.7277107)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall4_2" unique_id=1356695851]
+transform = Transform3D(1, 0, 6.7881184e-30, 0, 1, 0, 0, 0, 1, 4.8098145, -1.9073486e-06, 1.8711782)
+mesh = SubResource("BoxMesh_344ge")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall4_2" unique_id=1555302158]
+transform = Transform3D(1, 0, 6.7881184e-30, 0, 1, 0, 0, 0, 1, 4.8099365, 0, 1.8379824)
+shape = SubResource("BoxShape3D_ynf5e")
+
+[node name="Wall4_3" type="StaticBody3D" parent="Level-1" unique_id=1270740146]
+transform = Transform3D(1, 0, -3.5527137e-15, -3.5527137e-15, -4.371139e-08, -1, 0, 1, -4.371139e-08, -9.822984, 3.3429794, -7.7277107)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level-1/Wall4_3" unique_id=1297714109]
+transform = Transform3D(1, 0, 6.7881184e-30, 0, 1, 0, 0, 0, 1, 4.8098145, -1.9073486e-06, 1.8711782)
+mesh = SubResource("BoxMesh_344ge")
+surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level-1/Wall4_3" unique_id=100432272]
+transform = Transform3D(1, 0, 6.7881184e-30, 0, 1, 0, 0, 0, 1, 4.8099365, 0, 1.8379824)
+shape = SubResource("BoxShape3D_ynf5e")
+
+[node name="Box" parent="Level-1" unique_id=2108897761 groups=["target_box"] instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.951025, 2.1022272, 3.0665226)
+mass = 5.0
+red = 0.035
+green = 0.31
+
+[node name="Light" parent="Level-1" unique_id=739812594 instance=ExtResource("6_21xkr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051434636, 6.2813864, 0.4659176)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=235623134]
+
+[node name="LabelPickUp" type="Label" parent="HUD" unique_id=333470377]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.5
+offset_top = -109.0
+offset_right = 160.5
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "PRESS [F] TO PICK UP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=802895196]
+environment = SubResource("Environment_bo1nx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=118848435]
+transform = Transform3D(-0.72219354, 0.25907058, -0.6413415, -0.5721816, -0.74473566, 0.3434783, -0.3886447, 0.61502177, 0.68607867, 0, 4.0856066, 9.702307)
+shadow_enabled = true
+
+[node name="VoidLimit" type="Area3D" parent="." unique_id=1711070138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
+script = ExtResource("5_kry3j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoidLimit" unique_id=1882767477]
+shape = SubResource("BoxShape3D_21xkr")
+
+[connection signal="body_entered" from="Level-1/Button" to="Level-1/Button" method="_on_body_entered"]
+[connection signal="body_exited" from="Level-1/Button" to="Level-1/Button" method="_on_body_exited"]
+[connection signal="body_entered" from="VoidLimit" to="VoidLimit" method="_on_body_entered"]

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cgwr75fgf232k"]
 
+[ext_resource type="Script" uid="uid://cpiswlvau2jcs" path="res://box.gd" id="1_d0w1d"]
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_66f40"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_66f40"]
@@ -11,6 +13,7 @@ albedo_color = Color(0.5993439, 0.4921149, 0.21122149, 1)
 
 [node name="Box" type="RigidBody3D" unique_id=2108897761]
 physics_material_override = SubResource("PhysicsMaterial_66f40")
+script = ExtResource("1_d0w1d")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=766220840]
 shape = SubResource("BoxShape3D_66f40")
@@ -18,3 +21,8 @@ shape = SubResource("BoxShape3D_66f40")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=204218334]
 mesh = SubResource("BoxMesh_4l0tk")
 surface_material_override/0 = SubResource("StandardMaterial3D_dpo5r")
+
+[node name="WeightLabel" type="Label3D" parent="." unique_id=1160057091]
+transform = Transform3D(1.9431658, 0, 0, 0, 2.4270787, 0, 0, 0, 1, 0.017692924, 0, 0.5093397)
+text = "5 KG
+"

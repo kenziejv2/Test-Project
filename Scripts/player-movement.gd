@@ -6,7 +6,7 @@ extends CharacterBody3D
 @export var crouch_height := 1.5
 @export var jump_power := 4.5
 @export var mouse_senv := 0.003
-@export var throw_str := 30.0
+@export var throw_str := 20.0
 @export var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var label_pickup = Label
 

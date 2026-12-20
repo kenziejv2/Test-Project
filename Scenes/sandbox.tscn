@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cgwr75fgf232k" path="res://Scenes/Objects/Interactable/box.tscn" id="1_koc8j"]
 [ext_resource type="PackedScene" uid="uid://dt0cw5vc8grhu" path="res://Scenes/Characters/Player/player.tscn" id="2_wpw8k"]
 [ext_resource type="PackedScene" uid="uid://c3eiulxqvfcki" path="res://Scenes/Objects/Interactable/CanActivate/button.tscn" id="3_j2wlq"]
-[ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Scenes/Objects/Misc/void.gd" id="4_6yop6"]
+[ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Scripts/void.gd" id="4_6yop6"]
 [ext_resource type="PackedScene" uid="uid://ytykc2jcw6rt" path="res://Scenes/Objects/Interactable/door.tscn" id="5_s5h6m"]
 [ext_resource type="PackedScene" uid="uid://3w0wpnpfohl3" path="res://Scenes/Objects/Interactable/CanActivate/laser_barrier.tscn" id="6_3aevr"]
 
@@ -60,7 +60,10 @@ mesh = SubResource("BoxMesh_0xm2m")
 
 [node name="Box3" parent="." unique_id=2108897761 groups=["target_box"] instance=ExtResource("1_koc8j")]
 transform = Transform3D(0.17715344, 0, 0.98418325, 0, 1, 0, -0.98418325, 0, 0.17715344, -1.9164984, 4.652749, -4.8819413)
-mass = 12.0
+mass = 5.0
+red = 0.46
+green = 0.402
+blue = 0.375
 
 [node name="Box2" parent="." unique_id=901553744 groups=["target_box"] instance=ExtResource("1_koc8j")]
 transform = Transform3D(0.76718754, 0, 0.64142287, 0, 1, 0, -0.64142287, 0, 0.76718754, -1.9913248, 2.6843314, -4.747995)
