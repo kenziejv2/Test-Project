@@ -77,9 +77,8 @@ mass = 12.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1379888, 1.895217)
 label_pickup = NodePath("../HUD/LabelPickUp")
 
-[node name="Button" parent="." unique_id=1112013249 node_paths=PackedStringArray("connected") instance=ExtResource("3_j2wlq")]
+[node name="Button" parent="." unique_id=1112013249 instance=ExtResource("3_j2wlq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3116655, 0.24656306, -5.5037293)
-connected = NodePath("../Door")
 
 [node name="VoidLimit" type="Area3D" parent="." unique_id=2138322581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
@@ -123,6 +122,4 @@ transform = Transform3D(-0.35276258, 0.19293442, 0.9156064, -0.24775319, 0.92433
 connected_door = NodePath("../DoorLaser")
 open_when_blocked = true
 
-[connection signal="body_entered" from="Button" to="Button" method="_on_body_entered"]
-[connection signal="body_exited" from="Button" to="Button" method="_on_body_exited"]
 [connection signal="body_entered" from="VoidLimit" to="VoidLimit" method="_on_body_entered"]

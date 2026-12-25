@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ey6s8qignuep"]
+
+[ext_resource type="Script" uid="uid://but0nekm1jevd" path="res://Scenes/Objects/Misc/checkpoint.gd" id="1_evcef"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lpmre"]
+size = Vector3(1, 0.18066406, 1)
+
+[node name="Checkpoint" type="Area3D" unique_id=1348085622]
+script = ExtResource("1_evcef")
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1032469031]
+shape = SubResource("BoxShape3D_lpmre")
+debug_color = Color(1, 1, 1, 0.41960785)

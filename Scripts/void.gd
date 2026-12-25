@@ -1,44 +1,56 @@
 extends Area3D
 
+@export var checkpoint_manager: Node
+@export var player: CharacterBody3D
+
 var start_transforms: Dictionary = {}
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
+
 	register_existing_body(get_tree().root)
-	get_tree().node_added.connect(on_node_added)
-	
+	if not get_tree().node_added.is_connected(_on_node_added):
+		get_tree().node_added.connect(_on_node_added)
+
 func register_existing_body(node: Node) -> void:
-	# Checking each nodes inside the main node
-	on_node_added(node)
+	_on_node_added(node)
 	for child in node.get_children():
 		register_existing_body(child)
 
-func on_node_added(node: Node) -> void:
-	# To check if the added node is a PhysicsBody3D
-	# but not StaticBody3D (they're static)
-	if node is PhysicsBody3D and not node is StaticBody3D:
-		save_spawn.call_deferred(node)
+func _on_node_added(node: Node) -> void:
+	if node is PhysicsBody3D and not (node is StaticBody3D):
+		_save_spawn.call_deferred(node)
 
-func save_spawn(body: PhysicsBody3D) -> void:
-	# Add its starting point to the Dictionary
+func _save_spawn(body: PhysicsBody3D) -> void:
 	if is_instance_valid(body):
 		start_transforms[body] = body.global_transform
 
 func _on_body_entered(body: Node3D) -> void:
-	# If it's touching the area, then respawn it to its starting point
 	if body in start_transforms:
-		respawn_body.call_deferred(body)
+		_respawn_body.call_deferred(body)
 
-func respawn_body(body: Node3D) -> void:
-	if not is_instance_valid(body):
-		pass
-	
-	# Here's the code to respawn objects to its starting point
-	body.global_transform = start_transforms[body]
-	
-	# Reset the momentum of every object
+func _get_respawn_transform(body: Node3D) -> Transform3D:
+	if player and body == player and checkpoint_manager and checkpoint_manager.has_method("get_active_spawn_transform"):
+		var cp_transform: Variant = checkpoint_manager.call("get_active_spawn_transform")
+		if cp_transform is Transform3D:
+			return cp_transform
+	return start_transforms[body]
+
+func _respawn_body(body: Node3D) -> void:
+	if not is_instance_valid(body) or not (body in start_transforms):
+		return
+
+	var target_transform := _get_respawn_transform(body)
+
 	if body is RigidBody3D:
-		body.linear_velocity = Vector3.ZERO
-		body.angular_velocity = Vector3.ZERO
-	else:
-		body.velocity = Vector3.ZERO
+		var rigid := body as RigidBody3D
+		rigid.global_transform = target_transform
+		rigid.linear_velocity = Vector3.ZERO
+		rigid.angular_velocity = Vector3.ZERO
+	elif body is CharacterBody3D:
+		if body.has_method("reset_for_respawn"):
+			body.call("reset_for_respawn", target_transform)
+		else:
+			body.velocity = Vector3.ZERO
+			body.global_transform = target_transform
