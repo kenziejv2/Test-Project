@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://l71lqccsp3xw"]
+
+[ext_resource type="Script" uid="uid://dfco2u4wp15ye" path="res://Scripts/checkpoint_manager.gd" id="1_2cuf8"]
+[ext_resource type="PackedScene" uid="uid://dt0cw5vc8grhu" path="res://Scenes/Characters/Player/player.tscn" id="2_3g3gk"]
+[ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Scripts/void.gd" id="3_lnf4k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rv6nf"]
+size = Vector3(518.2285, 17.017822, 480.77832)
+
+[sub_resource type="Environment" id="Environment_gsw2q"]
+background_mode = 1
+background_color = Color(0.018669548, 0.051967137, 0.12375855, 1)
+ambient_light_color = Color(0.09886593, 0.11479939, 0.18898836, 1)
+
+[node name="Main" type="Node3D" unique_id=893839569]
+
+[node name="CHECKPOINT_MANAGER" type="Node" parent="." unique_id=1368287109 node_paths=PackedStringArray("player", "checkpoints", "initial_spawn")]
+script = ExtResource("1_2cuf8")
+player = NodePath("../Player")
+checkpoints = [NodePath(""), NodePath("")]
+initial_spawn = NodePath("")
+
+[node name="Player" parent="." unique_id=723389843 node_paths=PackedStringArray("label_pickup") instance=ExtResource("2_3g3gk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66952544, 1.495086, 4.5541544)
+throw_str = 15.0
+label_pickup = NodePath("")
+
+[node name="VoidLimit" type="Area3D" parent="." unique_id=1304887443 node_paths=PackedStringArray("checkpoint_manager", "player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
+script = ExtResource("3_lnf4k")
+checkpoint_manager = NodePath("")
+player = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoidLimit" unique_id=1866377632]
+shape = SubResource("BoxShape3D_rv6nf")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1178919524]
+environment = SubResource("Environment_gsw2q")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1196023494]
+transform = Transform3D(-0.72219354, 0.25907058, -0.6413415, -0.5721816, -0.74473566, 0.3434783, -0.3886447, 0.61502177, 0.68607867, 0, 4.0856066, 9.702307)
+shadow_enabled = true
+
+[node name="Level-3" type="Node3D" parent="." unique_id=1432821661]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level-3" unique_id=651029064]
+
+[connection signal="body_entered" from="VoidLimit" to="VoidLimit" method="_on_body_entered"]
