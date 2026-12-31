@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://dfco2u4wp15ye" path="res://Scripts/checkpoint_manager.gd" id="1_2cuf8"]
 [ext_resource type="PackedScene" uid="uid://dt0cw5vc8grhu" path="res://Scenes/Characters/Player/player.tscn" id="2_3g3gk"]
 [ext_resource type="Script" uid="uid://dn1oybe1uip3c" path="res://Scripts/void.gd" id="3_lnf4k"]
+[ext_resource type="PackedScene" uid="uid://drwuqoxfo62yy" path="res://Scenes/Objects/Misc/light.tscn" id="4_3g3gk"]
+[ext_resource type="PackedScene" uid="uid://ytykc2jcw6rt" path="res://Scenes/Objects/Interactable/door.tscn" id="4_lnf4k"]
+[ext_resource type="PackedScene" uid="uid://3w0wpnpfohl3" path="res://Scenes/Objects/Interactable/CanActivate/laser_barrier.tscn" id="6_rv6nf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rv6nf"]
 size = Vector3(518.2285, 17.017822, 480.77832)
 
 [sub_resource type="Environment" id="Environment_gsw2q"]
 background_mode = 1
-background_color = Color(0.018669548, 0.051967137, 0.12375855, 1)
+background_color = Color(0.06798274, 0.06798274, 0.06798273, 1)
 ambient_light_color = Color(0.09886593, 0.11479939, 0.18898836, 1)
 
 [node name="Main" type="Node3D" unique_id=893839569]
@@ -17,19 +20,16 @@ ambient_light_color = Color(0.09886593, 0.11479939, 0.18898836, 1)
 [node name="CHECKPOINT_MANAGER" type="Node" parent="." unique_id=1368287109 node_paths=PackedStringArray("player", "checkpoints", "initial_spawn")]
 script = ExtResource("1_2cuf8")
 player = NodePath("../Player")
-checkpoints = [NodePath(""), NodePath("")]
-initial_spawn = NodePath("")
+checkpoints = [null, null]
+initial_spawn = NodePath("../Level-3/IntialSpawn")
 
-[node name="Player" parent="." unique_id=723389843 node_paths=PackedStringArray("label_pickup") instance=ExtResource("2_3g3gk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66952544, 1.495086, 4.5541544)
+[node name="Player" parent="." unique_id=723389843 instance=ExtResource("2_3g3gk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.087335885, 21.339958, 1.197557)
 throw_str = 15.0
-label_pickup = NodePath("")
 
-[node name="VoidLimit" type="Area3D" parent="." unique_id=1304887443 node_paths=PackedStringArray("checkpoint_manager", "player")]
+[node name="VoidLimit" type="Area3D" parent="." unique_id=1304887443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
 script = ExtResource("3_lnf4k")
-checkpoint_manager = NodePath("")
-player = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VoidLimit" unique_id=1866377632]
 shape = SubResource("BoxShape3D_rv6nf")
@@ -43,6 +43,95 @@ shadow_enabled = true
 
 [node name="Level-3" type="Node3D" parent="." unique_id=1432821661]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Level-3" unique_id=651029064]
+[node name="IntialSpawn" type="Marker3D" parent="Level-3" unique_id=534434255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.660637, 0)
+
+[node name="Room1" type="CSGCombiner3D" parent="Level-3" unique_id=569702234]
+use_collision = true
+
+[node name="LaserBarrier" parent="Level-3/Room1" unique_id=1557474359 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(1, 0, 0, 0, 0.78481555, 0.61972946, 0, -0.61972946, 0.78481555, -14.566336, 1.5132656, 5.60929)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="LaserBarrier2" parent="Level-3/Room1" unique_id=288122658 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(-0.5185864, -0.36385414, 0.77374303, 0.1025282, 0.8719436, 0.47875088, -0.8488557, 0.32760414, -0.4148727, -8.124209, 0.6843555, 0.5610223)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier2" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="LaserBarrier3" parent="Level-3/Room1" unique_id=2120103218 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(-0.7832814, 0.62164354, 0.00543344, 0.5958929, 0.7482874, 0.2915088, 0.17714879, 0.23157115, -0.9565526, -13.46703, 0.6843555, -5.7664948)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier3" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="LaserBarrier5" parent="Level-3/Room1" unique_id=1437387379 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(0.16565832, 0.74167407, -0.6499822, 0.4587275, 0.5254931, 0.7165376, 0.87299854, -0.41686523, -0.253174, -19.350836, 0.6843555, -5.7664948)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier5" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="LaserBarrier6" parent="Level-3/Room1" unique_id=2138424477 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(0.19709574, 0.2970415, -0.9343017, 0.39842135, 0.84648186, 0.35317022, 0.89577556, -0.44185406, 0.048490196, -30.304457, 0.6843555, -0.8006778)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier6" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="LaserBarrier4" parent="Level-3/Room1" unique_id=2010366637 node_paths=PackedStringArray("connected_door") instance=ExtResource("6_rv6nf")]
+transform = Transform3D(-0.26653284, 0.35649413, 0.89547324, 0.942335, 0.29148746, 0.16443785, -0.20239797, 0.88766396, -0.4136278, -7.895226, 0.6843555, -2.885047)
+connected_door = NodePath("../Door")
+
+[node name="RayCast3D" parent="Level-3/Room1/LaserBarrier4" index="0" unique_id=1327140247]
+target_position = Vector3(0, 0, -30)
+
+[node name="Door" parent="Level-3/Room1" unique_id=1826644277 instance=ExtResource("4_lnf4k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.993006, -2.05017, -0.4434191)
+
+[node name="Light" parent="Level-3/Room1" unique_id=739812594 instance=ExtResource("4_3g3gk")]
+transform = Transform3D(-4.371139e-08, 4.371139e-08, -1, 1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 0.38652515, -1.6333349, -6.2025867)
+
+[node name="Light2" parent="Level-3/Room1" unique_id=372078586 instance=ExtResource("4_3g3gk")]
+transform = Transform3D(4.371139e-08, 4.371139e-08, 1, 1, 1.9106855e-15, -4.371139e-08, -3.821371e-15, 1, -4.371139e-08, 0.38652515, -1.6333349, 6.1974134)
+
+[node name="Outer" type="CSGBox3D" parent="Level-3/Room1" unique_id=599680778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.823975, 0, 0)
+size = Vector3(38.64795, 7, 13)
+
+[node name="Inner" type="CSGBox3D" parent="Level-3/Room1" unique_id=1389596740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24078369, 0)
+operation = 2
+size = Vector3(12.5, 6.9815674, 12.5)
+
+[node name="Cutout" type="CSGBox3D" parent="Level-3/Room1" unique_id=1979958408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.622524, -2.1314979, 0)
+operation = 2
+size = Vector3(34.632877, 2.2433496, 11.938477)
+
+[node name="Cutout2" type="CSGBox3D" parent="Level-3/Room1" unique_id=146232821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.15662, -0.7809119, 0)
+operation = 2
+size = Vector3(22.753983, 4.9445214, 11.938477)
+
+[node name="Cutout3" type="CSGBox3D" parent="Level-3/Room1" unique_id=1237077435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.839073, -1.8246826, -4.1054688)
+size = Vector3(0.5921726, 2.8569798, 3.727539)
+
+[node name="Cutout4" type="CSGBox3D" parent="Level-3/Room1" unique_id=2033222091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.851675, -1.8246826, 3.7427735)
+size = Vector3(0.6173754, 2.8569798, 4.6240234)
 
 [connection signal="body_entered" from="VoidLimit" to="VoidLimit" method="_on_body_entered"]
+
+[editable path="Level-3/Room1/LaserBarrier"]
+[editable path="Level-3/Room1/LaserBarrier2"]
+[editable path="Level-3/Room1/LaserBarrier3"]
+[editable path="Level-3/Room1/LaserBarrier5"]
+[editable path="Level-3/Room1/LaserBarrier6"]
+[editable path="Level-3/Room1/LaserBarrier4"]

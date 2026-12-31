@@ -23,14 +23,12 @@ func _physics_process(_delta: float) -> void:
 			var hit_point := raycast.get_collision_point()
 			current_length = global_position.distance_to(hit_point)
 			blocked = true
-			print("Laser hit: ", raycast.get_collider().name)
 
 	_update_beam_visual(current_length)
 
 	var should_open := blocked if open_when_blocked else not blocked
 	if should_open != _beam_active:
 		_beam_active = should_open
-		print("Door open state -> ", _beam_active)
 		_set_door_state(_beam_active)
 
 func _update_beam_visual(length: float) -> void:

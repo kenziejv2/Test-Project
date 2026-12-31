@@ -36,7 +36,7 @@ size = Vector3(2.9853516, 0.5, 16)
 size = Vector3(2.9224854, 0.5, 21.02246)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3gtig"]
-size = Vector3(2.9853516, 0.5, 16.873291)
+size = Vector3(2.9853516, 0.5, 18.909302)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dv7xq"]
 size = Vector3(2.9224854, 0.5, 16.91504)
@@ -203,7 +203,7 @@ mesh = SubResource("BoxMesh_8g5xr")
 surface_material_override/0 = SubResource("StandardMaterial3D_0o34n")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Level-1/Path" unique_id=567213963]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 7.827972, 1.2564454, -8.2252655)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 6.8099666, 1.2564454, -8.2252655)
 shape = SubResource("BoxShape3D_3gtig")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="Level-1/Path" unique_id=1589742312]
